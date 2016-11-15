@@ -35,7 +35,7 @@ Every request has it's response
 ## Generic class - data definition
 
 <p>It's pretty simple. Mark properties with attributes specify field name if other than property name and specify if override.</p>
-
+<pre><code>
   public class Data : BloombergDataClassAttribute
     {
          [BloombergDataAttribute(FieldName = "date")]
