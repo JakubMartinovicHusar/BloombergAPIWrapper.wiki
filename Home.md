@@ -3,24 +3,24 @@
 ## How to use it
 
 <p>
-Initialize request with as a object BloombergHistoricalDataRequest. Add request details and call  Engine.RetrieveData. Generic class should be class you want to fill with the data. The response will be of corresponding format. List or class filled. Overrides are possible. with an attribute.</p>
+Initialize request with as a object HistoricalDataRequest. Add request details and call  Engine.RetrieveData. Generic class should be class you want to fill with the data. The response will be of corresponding format. List or class filled. Overrides are possible. with an attribute.</p>
 Requests available for use:
 <br/>
 <ul>
-<li>BloombergDescriptionRequest</li>
-<li>BloombergHistoricalDataRequest</li>
-<li>BloombergIntradayDataRequest</li>
-<li>BloombergIntradayTickDataRequest</li>
+<li>DescriptionRequest</li>
+<li>HistoricalDataRequest</li>
+<li>IntradayDataRequest</li>
+<li>IntradayTickDataRequest</li>
 </ul>
 <br/>
 Every request has it's response
 <br/><br/>
-<pre><code>BloombergHistoricalDataRequest<Data> req = new BloombergHistoricalDataRequest<Data>();
+<pre><code>HistoricalDataRequest<Data> req = new HistoricalDataRequest<Data>();
             req.Periodicity = "DAILY";
             req.TimeFrom = From;
             req.TimeTo = To;
             req.AddSecurity(Symbol);
-            var res = (BloombergHistoricalDataResponse<Data>)conn.Engine.RetrieveData<Data>(req);
+            var res = (HistoricalDataResponse<Data>)conn.Engine.RetrieveData<Data>(req);
             if (res[Symbol] != null)
                 foreach (Data d in res[Symbol])
                 {
@@ -36,26 +36,26 @@ Every request has it's response
 
 <p>It's pretty simple. Mark properties with attributes specify field name if other than property name and specify if override.</p>
 <pre><code>
-  public class Data : BloombergDataClassAttribute
+  public class Data : DataClassAttribute
     {
-         [BloombergDataAttribute(FieldName = "date")]
+        [DataAttribute(FieldName = "date")]
         public DateTime Time { get; set;}
-        [BloombergDataAttribute(FieldName = "PX_LAST")]
+        [DataAttribute(FieldName = "PX_LAST")]
         public double Price { get; set; }
     
     }
 
-    public class BondInfo : BloombergDataClassAttribute {
-        [BloombergDataAttribute(FieldName = "ISSUER")]
+    public class BondInfo : DataClassAttribute {
+        [DataAttribute(FieldName = "ISSUER")]
         public string Issuer { get; set; }
-        [BloombergDataAttribute(FieldName = "GUARANTOR")]
+        [DataAttribute(FieldName = "GUARANTOR")]
         public string Guarantor { get; set; }
-        [BloombergDataAttribute(FieldName = "COLLAT_TYP")]
+        [DataAttribute(FieldName = "COLLAT_TYP")]
         public string Collateral { get; set; }
-        [BloombergDataAttribute(FieldName = "YRS_TO_MTY_ISSUE")]
+        [DataAttribute(FieldName = "YRS_TO_MTY_ISSUE")]
         public double Maturity { get; set; }
 
-        [BloombergDataAttribute(FieldName = "MATURITY")]
+        [DataAttribute(FieldName = "MATURITY")]
         public DateTime MaturityDate { get; set; }
 
         public string Bucket { get {
@@ -73,13 +73,13 @@ Every request has it's response
             else return "50Y";
         } }
 </code></pre>
-<p>Short definition of attribute BloombergDataAttribute</p>
+<p>Short definition of attribute DataAttribute</p>
 <pre><code>
      /// <summary>
     /// Bloomberg data attribute only assignable to property defines the data that should be serving as parameters, fields or overrides
     /// </summary>
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
-    public class BloombergDataAttribute : Attribute
+    public class DataAttribute : Attribute
     {
         /// <summary>
         /// The fillable option specifies if this should be filled to the request
@@ -101,7 +101,7 @@ Every request has it's response
         /// <summary>
         /// The type of field which is in use
         /// </summary>
-        public BloombergDataAttributeType Type = BloombergDataAttributeType.Field;
+        public DataAttributeType Type = DataAttributeType.Field;
 
         /// <summary>
         /// Specifies if type is an array.
@@ -125,14 +125,14 @@ Every request has it's response
     /// General definitions for cracking of the message on class level
     /// </summary>
     [AttributeUsage(AttributeTargets.Class)]
-    public class BloombergDataClassAttribute : Attribute
+    public class DataClassAttribute : Attribute
     {
     }
 
     /// <summary>
     /// Specifies type of fields, which could be field or override
     /// </summary>
-    public enum BloombergDataAttributeType
+    public enum DataAttributeType
     {
         [Description("fields")]
         Field,
